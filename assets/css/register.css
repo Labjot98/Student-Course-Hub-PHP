@@ -1,0 +1,116 @@
+html {
+  scroll-behavior: smooth;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", serif;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.main-container {
+  width: 100%;
+  max-width: 800px;
+}
+.signup-box {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+}
+.left-cont {
+  flex: 1;
+  background-image: url("https://images.pexels.com/photos/6208703/pexels-photo-6208703.jpeg?auto=compress&cs=tinysrgb&w=600");
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px 0 0 10px;
+  display: none;
+}
+.right-cont {
+  flex: 1;
+  padding: 30px;
+}
+h1 {
+  font-size: 50px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+p {
+  text-align: center;
+  color: #aba7a7;
+  margin-bottom: 20px;
+}
+.form-field-cont {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+small {
+  display: block;
+  margin-top: 5px;
+  color: #6b7280;
+  font-size: 12px;
+}
+button {
+  width: 100%;
+  background-color: #101921;
+  padding: 10px 20px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border 0.3s ease;
+  margin-top: 10px;
+}
+button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #000000;
+}
+.login-text-cont {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+a {
+  color: #4285f4;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* the error popup message */
+.error-message {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+  border: 1px solid #fecaca;
+}
+
+@media (min-width: 768px) {
+  .left-cont {
+    display: block;
+  }
+}
