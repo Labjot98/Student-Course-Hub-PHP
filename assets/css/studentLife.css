@@ -1,0 +1,187 @@
+html {
+  scroll-behavior: smooth;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", serif;
+}
+
+/* --hero section-- */
+.hero-section-cont {
+  background-image: url("../images/student-life.webp");
+  width: 100%;
+  height: 90vh;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+.hero-sec-inside-cont {
+  width: 40%;
+  height: 70%;
+  background: rgba(16, 25, 33, 0.701);
+  margin-left: 5%;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.hero-sec-inside-cont h1 {
+  color: #ffffff;
+  font-size: 50px;
+  font-weight: bold;
+  text-align: center;
+}
+.hero-sec-inside-cont p {
+  text-align: center;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+/* --student testimonial-- */
+.student-testimonial-cont {
+  width: 70%;
+  min-height: 250px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: row;
+  gap: 25px;
+}
+.testimonial-img-cont {
+  width: 30%;
+  height: 100%;
+}
+.testimonial-img-cont img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+.testimonial-text-cont {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  width: 70%;
+  text-align: justify;
+}
+.testimonial-text {
+  font-size: 20px;
+  font-weight: 600;
+}
+.empty-cont {
+  border-bottom: 2px solid #8e8c8c6b;
+  width: 100%;
+  margin: 10px 0;
+}
+.testimonial-name {
+  font-size: 14px;
+}
+.testimonial-course {
+  font-size: 14px;
+}
+
+/* --leicester city-- */
+.leicester-main-cont {
+  width: 100%;
+  height: 20%;
+  text-align: center;
+}
+.leicester-main-cont h1 {
+  font-size: 50px;
+  font-weight: bold;
+  padding-bottom: 20px;
+}
+.leicester-inside-cont {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-bottom: 50px;
+}
+.lei-item-cont {
+  width: 400px;
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.lei-item-cont img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.lei-item-text {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  text-align: center;
+  width: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.hidden-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: normal;
+  width: 90%;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.lei-item-cont:hover img {
+  filter: blur(5px);
+  transform: scale(1.1);
+}
+.lei-item-cont:hover .lei-item-text {
+  opacity: 0;
+}
+.lei-item-cont:hover .hidden-text {
+  opacity: 1;
+}
+
+/* --campus map-- */
+.campus-map-main-cont {
+  text-align: center;
+  padding-bottom: 50px;
+}
+
+.campus-map-heading {
+  font-size: 50px;
+  font-weight: bold;
+  padding-bottom: 20px;
+}
+
+.map-cont {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+iframe {
+  height: 400px;
+  width: 70%;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+iframe:hover {
+  transform: scale(1.05);
+}
