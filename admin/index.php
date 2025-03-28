@@ -6,6 +6,7 @@ session_start();
 include "../database/db_connection.php";
 
 try {
+
     $sql_query = "
         SELECT 
             (SELECT COUNT(*) FROM Programmes) AS total_programmes,

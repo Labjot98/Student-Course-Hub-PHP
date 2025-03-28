@@ -1,86 +1,282 @@
-/* --header-- */
+/* ===== BASIC HEADER STYLES ===== */
+/* The main header container */
 header {
+  /* Background and visual styles */
   background-color: #101921;
   backdrop-filter: blur(5px);
+  
+  /* Size and spacing */
   width: 100%;
-  height: 100px;
+  height: auto;
+  min-height: 70px;
+  padding: 10px 0;
+  
+  /* Layout - using flexbox to position items in a row */
   display: flex;
   justify-content: space-between;
   align-items: center;
+  
+  /* Positioning - sticky means it stays at the top when scrolling */
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1000; /* Ensures header appears above other content */
 }
+
+/* Remove underlines from all links in the header */
 header a {
   text-decoration: none;
 }
 
-/* --Uni logo-- */
+/* ===== UNIVERSITY LOGO STYLES ===== */
+/* Container for the university logo */
 .header-logo-container {
-  margin: 0 40px;
-  padding-bottom: 10px;
-}
-.header-logo-container h2 {
-  color: #ffffff;
-  font-size: 30px;
-}
-.header-logo-container div h2 {
-  text-align: center;
-  font-size: 35px;
-  line-height: 0.5;
+  margin: 0 20px;
+  padding-bottom: 5px;
 }
 
-/*--Nav links-- */
-nav ul {
-  list-style-type: none;
-  display: flex;
-  gap: 50px;
-}
-nav ul li a {
-  text-decoration: none;
+/* Main text of the logo */
+.header-logo-container h2 {
   color: #ffffff;
-  font-size: 22px;
-  position: relative;
+  font-size: 26px;
 }
+
+/* Second line of the logo text */
+.header-logo-container div h2 {
+  text-align: center;
+  font-size: 30px;
+  line-height: 0.5; /* Makes the lines closer together */
+}
+
+/* ===== NAVIGATION MENU STYLES ===== */
+/* The main navigation container */
+nav {
+  display: flex;
+  align-items: center;
+}
+
+/* The list of navigation links */
+nav ul {
+  list-style-type: none; /* Removes bullet points */
+  display: flex; /* Makes items display in a row */
+  gap: 30px; /* Space between menu items */
+  margin: 0;
+  padding: 0;
+}
+
+/* Individual navigation links */
+nav ul li a {
+  color: #ffffff;
+  font-size: 18px;
+  position: relative; /* Needed for the underline effect */
+}
+
+/* Creates the underline effect on hover */
 nav ul li a::after {
-  content: "";
+  content: ""; /* Required for pseudo-elements */
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0%;
+  width: 0%; /* Starts with no width */
   height: 2px;
   background-color: #ffffff;
-  transition: width 0.3s ease;
+  transition: width 0.3s ease; /* Smooth animation */
 }
+
+/* When hovering over a link, expand the underline */
 nav ul li a:hover::after {
   width: 100%;
 }
 
-/* --header buttons-- */
+/* ===== LOGIN/SIGNUP BUTTONS STYLES ===== */
+/* Container for the buttons */
 .header-right-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
-  margin: 0 40px;
+  gap: 10px; /* Space between buttons */
+  margin: 0 20px;
 }
+
+/* Button styling */
 .header-right-container button {
   background-color: #ffffff;
   width: 75px;
-  padding: 10px 0;
+  padding: 8px 0;
   color: #000000;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+  border-radius: 8px; /* Rounded corners */
+  cursor: pointer; /* Shows hand cursor on hover */
+  transition: background-color 0.3s ease; /* Smooth hover effect */
 }
+
+/* Button hover effect */
 .header-right-container button:hover {
   background-color: #e0e0e0;
 }
+
+/* Links inside buttons */
 .header-right-container button a {
   color: #000000;
-  font-size: 18px;
-  text-decoration: none;
+  font-size: 16px;
+}
+
+/* ===== HAMBURGER MENU STYLES ===== */
+/* The hamburger menu button (hidden by default) */
+.menu-toggle {
+  display: none; /* Hidden on desktop */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  cursor: pointer;
+  margin-right: 20px;
+}
+
+/* The three lines of the hamburger icon */
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 3px;
+  transition: all 0.3s ease; /* For animation when clicked */
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+/* For tablets and smaller desktops */
+@media screen and (max-width: 992px) {
+  /* Reduce spacing between nav items */
+  nav ul {
+    gap: 20px;
+  }
+  
+  /* Make nav text smaller */
+  nav ul li a {
+    font-size: 16px;
+  }
+  
+  /* Make logo text smaller */
+  .header-logo-container h2 {
+    font-size: 22px;
+  }
+  
+  .header-logo-container div h2 {
+    font-size: 26px;
+  }
+  
+  /* Make buttons smaller */
+  .header-right-container button {
+    width: 70px;
+    font-size: 14px;
+  }
+  
+  .header-right-container button a {
+    font-size: 14px;
+  }
+}
+
+/* For mobile phones and small tablets */
+@media screen and (max-width: 768px) {
+  header {
+    padding: 10px 0;
+  }
+  
+  /* Hide the university logo on mobile */
+  .header-logo-container {
+    display: none;
+  }
+  
+  /* Show and position the hamburger menu on the left */
+  .menu-toggle {
+    display: flex;
+    margin-right: 0;
+    margin-left: 20px;
+    order: -1; /* Makes it appear first (leftmost) in the flex container */
+  }
+  
+  /* Position the navigation menu as a dropdown */
+  nav {
+    position: absolute;
+    top: 70px; /* Position below the header */
+    left: 0;
+    width: 100%;
+    background-color: #101921;
+    max-height: 0; /* Start with no height */
+    overflow: hidden; /* Hide overflow content */
+    transition: max-height 0.5s ease; /* Smooth animation */
+  }
+  
+  /* When menu is active (open) */
+  nav.active {
+    max-height: 300px; /* Show the menu */
+  }
+  
+  /* Change navigation to vertical layout */
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    padding: 0;
+  }
+  
+  /* Style each navigation item */
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Light border between items */
+  }
+  
+  /* Make links take full width for easier tapping */
+  nav ul li a {
+    display: block;
+    padding: 15px 0;
+  }
+  
+  /* Remove the underline effect on mobile */
+  nav ul li a::after {
+    display: none;
+  }
+  
+  /* Position the login/signup buttons on the right */
+  .header-right-container {
+    margin-right: 20px;
+    margin-left: auto; /* Push to the right */
+  }
+}
+
+/* For very small mobile screens */
+@media screen and (max-width: 576px) {
+  /* Reduce spacing between buttons */
+  .header-right-container {
+    gap: 5px;
+  }
+  
+  /* Make buttons even smaller */
+  .header-right-container button {
+    width: 60px;
+    padding: 6px 0;
+    font-size: 12px;
+  }
+  
+  .header-right-container button a {
+    font-size: 12px;
+  }
+}
+
+/* ===== HAMBURGER MENU ANIMATION ===== */
+/* When menu is active, transform the first line to form an X */
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+/* Hide the middle line */
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+/* Transform the third line to complete the X */
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
 }
